@@ -1,0 +1,157 @@
+{
+  "title": "SSH Exec",
+  "description": "Runner able to execute commands over SSH",
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Control",
+      "label": "Target URL",
+      "scope": "#/properties/target-url"
+    },
+    {
+      "type": "Control",
+      "label": "Authentication method",
+      "scope": "#/properties/auth-method",
+      "options": {
+        "description": "",
+        "branches": {
+          "uploaded-key": {
+            "type": "VerticalLayout",
+            "elements": [
+              {
+                "type": "Control",
+                "label": "Username",
+                "scope": "#/properties/username",
+                "options": {
+                  "description": ""
+                }
+              },
+              {
+                "type": "Control",
+                "label": "Passphrase",
+                "scope": "#/properties/passphrase"
+              },
+              {
+                "type": "Control",
+                "label": "Select key",
+                "scope": "#/properties/key",
+                "options": {
+                  "description": "The name of the key uploaded to the project."
+                }
+              }
+            ]
+          },
+          "default-private-key": {
+            "type": "VerticalLayout",
+            "elements": [
+              {
+                "type": "Label",
+                "text": "Uses configuration from ~/.ssh/config or key from ~/.ssh/id_rsa"
+              },
+              {
+                "type": "Control",
+                "label": "Username",
+                "scope": "#/properties/username"
+              },
+              {
+                "type": "Control",
+                "label": "Passphrase",
+                "scope": "#/properties/passphrase"
+              }
+            ]
+          },
+          "custom-private-key": {
+            "type": "VerticalLayout",
+            "elements": [
+              {
+                "type": "Control",
+                "label": "Path to key file",
+                "scope": "#/properties/key-file",
+                "options": {
+                  "description": ""
+                }
+              },
+              {
+                "type": "Control",
+                "label": "Username",
+                "scope": "#/properties/username",
+                "options": {
+                  "description": ""
+                }
+              },
+              {
+                "type": "Control",
+                "label": "Passphrase",
+                "scope": "#/properties/passphrase"
+              }
+            ]
+          },
+          "password": {
+            "type": "VerticalLayout",
+            "elements": [
+              {
+                "type": "Control",
+                "label": "Username",
+                "scope": "#/properties/username",
+                "options": {
+                  "description": ""
+                }
+              },
+              {
+                "type": "Control",
+                "label": "Password",
+                "scope": "#/properties/password"
+              }
+            ]
+          },
+          "ssh-agent": {
+            "type": "VerticalLayout",
+            "elements": [
+              {
+                "type": "Control",
+                "label": "Username",
+                "scope": "#/properties/username",
+                "options": {
+                  "description": ""
+                }
+              }
+            ]
+          }
+        },
+        "optionLabels": {
+          "ssh-agent": "SSH-Agent"
+        }
+      }
+    },
+    {
+      "type": "Control",
+      "label": "Commands",
+      "scope": "#/properties/commands",
+      "options": {
+        "multi": true
+      }
+    },
+    {
+      "type": "AdvancedSettingsSection",
+      "elements": [
+        {
+          "type": "Control",
+          "label": "Port",
+          "scope": "#/properties/port"
+        },
+        {
+          "type": "Control",
+          "label": "Use pty",
+          "scope": "#/properties/pty"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/timeout",
+          "options": {
+            "hide": true
+          }
+        }
+      ]
+    }
+  ]
+}

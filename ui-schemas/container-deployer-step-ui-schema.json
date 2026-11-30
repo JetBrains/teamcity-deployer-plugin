@@ -1,0 +1,58 @@
+{
+  "title": "Container Deployer",
+  "description": "Runner able to deploy WAR apps to different containers",
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Control",
+      "label": "Target URL",
+      "scope": "#/properties/target-url"
+    },
+    {
+      "type": "Control",
+      "label": "Container type",
+      "scope": "#/properties/container-type",
+      "options": {
+        "description": "Default \"Manager\" web app must be deployed to target Tomcat. User must have role \"manager-script\".",
+        "optionLabels": {
+          "tomcat-8-x": "Tomcat 8.x",
+          "tomcat-7-x": "Tomcat 7.x",
+          "tomcat-6-x": "Tomcat 6.x",
+          "tomcat-5-x": "Tomcat 5.x"
+        }
+      }
+    },
+    {
+      "type": "Control",
+      "label": "Use HTTPS protocol",
+      "scope": "#/properties/use-https",
+      "options": {
+        "description": ""
+      }
+    },
+    {
+      "type": "Control",
+      "label": "Username",
+      "scope": "#/properties/username",
+      "options": {
+        "description": "Enter username. The user must have \"manager-script\" role assigned"
+      }
+    },
+    {
+      "type": "Control",
+      "label": "Password",
+      "scope": "#/properties/password",
+      "options": {
+        "description": "Enter password. Configuration parameters can be used"
+      }
+    },
+    {
+      "type": "Control",
+      "label": "Path to WAR archive",
+      "scope": "#/properties/source-path",
+      "options": {
+        "description": ""
+      }
+    }
+  ]
+}

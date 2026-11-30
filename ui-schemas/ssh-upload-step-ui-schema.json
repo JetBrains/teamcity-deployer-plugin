@@ -1,0 +1,162 @@
+{
+  "title": "SSH Upload",
+  "description": "Deploys files/directories via SSH",
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Control",
+      "label": "Target URL",
+      "scope": "#/properties/target-url"
+    },
+    {
+      "type": "Control",
+      "label": "Transport protocol",
+      "scope": "#/properties/transport-protocol",
+      "options": {
+        "optionLabels": {
+          "sftp": "SFTP",
+          "scp": "SCP"
+        }
+      }
+    },
+    {
+      "type": "Control",
+      "label": "Authentication method",
+      "scope": "#/properties/auth-method",
+      "options": {
+        "description": "",
+        "branches": {
+          "uploaded-key": {
+            "type": "VerticalLayout",
+            "elements": [
+              {
+                "type": "Control",
+                "label": "Username",
+                "scope": "#/properties/username",
+                "options": {
+                  "description": ""
+                }
+              },
+              {
+                "type": "Control",
+                "label": "Passphrase",
+                "scope": "#/properties/passphrase"
+              },
+              {
+                "type": "Control",
+                "label": "Select key",
+                "scope": "#/properties/key",
+                "options": {
+                  "description": "The name of the key uploaded to the project."
+                }
+              }
+            ]
+          },
+          "default-private-key": {
+            "type": "VerticalLayout",
+            "elements": [
+              {
+                "type": "Label",
+                "text": "Uses configuration from ~/.ssh/config or key from ~/.ssh/id_rsa"
+              },
+              {
+                "type": "Control",
+                "label": "Username",
+                "scope": "#/properties/username"
+              },
+              {
+                "type": "Control",
+                "label": "Passphrase",
+                "scope": "#/properties/passphrase"
+              }
+            ]
+          },
+          "custom-private-key": {
+            "type": "VerticalLayout",
+            "elements": [
+              {
+                "type": "Control",
+                "label": "Path to key file",
+                "scope": "#/properties/key-file",
+                "options": {
+                  "description": ""
+                }
+              },
+              {
+                "type": "Control",
+                "label": "Username",
+                "scope": "#/properties/username",
+                "options": {
+                  "description": ""
+                }
+              },
+              {
+                "type": "Control",
+                "label": "Passphrase",
+                "scope": "#/properties/passphrase"
+              }
+            ]
+          },
+          "password": {
+            "type": "VerticalLayout",
+            "elements": [
+              {
+                "type": "Control",
+                "label": "Username",
+                "scope": "#/properties/username",
+                "options": {
+                  "description": ""
+                }
+              },
+              {
+                "type": "Control",
+                "label": "Password",
+                "scope": "#/properties/password"
+              }
+            ]
+          },
+          "ssh-agent": {
+            "type": "VerticalLayout",
+            "elements": [
+              {
+                "type": "Control",
+                "label": "Username",
+                "scope": "#/properties/username",
+                "options": {
+                  "description": ""
+                }
+              }
+            ]
+          }
+        },
+        "optionLabels": {
+          "ssh-agent": "SSH-Agent"
+        }
+      }
+    },
+    {
+      "type": "Control",
+      "label": "Paths to sources",
+      "scope": "#/properties/source-path",
+      "options": {
+        "multi": true,
+        "description": "Newline- or comma-separated paths to files/directories to be deployed. Ant-style wildcards like dir/\\*\\*/\\*.zip and target directories like \\*.zip => winFiles,unix/distro.tgz => linuxFiles, where winFiles and linuxFiles are target directories, are supported. [Learn more](https://www.jetbrains.com/help/teamcity/?Configuring+General+Settings#artifactPaths)."
+      }
+    },
+    {
+      "type": "AdvancedSettingsSection",
+      "elements": [
+        {
+          "type": "Control",
+          "label": "Port",
+          "scope": "#/properties/port"
+        },
+        {
+          "type": "Control",
+          "label": "Timeout",
+          "scope": "#/properties/timeout"
+        }
+      ]
+    }
+  ]
+}

@@ -28,6 +28,13 @@
             </includes>
         </fileSet>
         <fileSet>
+            <directory>../ui-schemas/</directory>
+            <outputDirectory>ui-schemas</outputDirectory>
+            <includes>
+                <include>*.json</include>
+            </includes>
+        </fileSet>
+        <fileSet>
             <directory>../deploy-runner-server/target/server-fragment</directory>
             <outputDirectory>server</outputDirectory>
         </fileSet>

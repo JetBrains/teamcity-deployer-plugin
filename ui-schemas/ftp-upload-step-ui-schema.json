@@ -1,0 +1,99 @@
+{
+  "title": "FTP Upload",
+  "description": "Deploys files/directories via FTP",
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Control",
+      "label": "Target host",
+      "scope": "#/properties/target-url"
+    },
+    {
+      "type": "Control",
+      "label": "Paths to sources",
+      "scope": "#/properties/source-path",
+      "options": {
+        "multi": true,
+        "description": "Newline- or comma-separated paths to files/directories to be deployed. Ant-style wildcards like dir/\\*\\*/\\*.zip and target directories like \\*.zip => winFiles,unix/distro.tgz => linuxFiles, where winFiles and linuxFiles are target directories, are supported. [Learn more](https://www.jetbrains.com/help/teamcity/?Configuring+General+Settings#artifactPaths)."
+      }
+    },
+    {
+      "type": "AdvancedSettingsSection",
+      "elements": [
+        {
+          "type": "Control",
+          "label": "Secure connection",
+          "scope": "#/properties/security-mode",
+          "options": {
+            "description": "Choose between an insecure and a secure connection (FTPS, FTPES). If empty, FTPES is used.",
+            "optionLabels": {
+              "ftps": "FTPS",
+              "ftpes": "FTPES"
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "label": "Data channel protection",
+          "scope": "#/properties/data-channel-protection",
+          "options": {
+            "description": "Choose a data protection scheme if FTPS or FTPES is used. If empty, Private is used.",
+            "optionLabels": {
+              "clear": "Clear (none)"
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "label": "Authentication method",
+          "scope": "#/properties/auth-method",
+          "options": {
+            "description": "",
+            "branches": {
+              "username-and-password": {
+                "type": "VerticalLayout",
+                "elements": [
+                  {
+                    "type": "Control",
+                    "label": "Username",
+                    "scope": "#/properties/username",
+                    "options": {
+                      "description": ""
+                    }
+                  },
+                  {
+                    "type": "Control",
+                    "label": "Password",
+                    "scope": "#/properties/password",
+                    "options": {
+                      "description": "Enter password. Configuration parameters can be used"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "label": "FTP mode",
+          "scope": "#/properties/ftp-mode",
+          "options": {
+            "description": ""
+          }
+        },
+        {
+          "type": "Control",
+          "label": "Transfer mode",
+          "scope": "#/properties/transfer-mode",
+          "options": {
+            "optionLabels": {
+              "auto": "Auto Detect",
+              "ascii": "ASCII"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

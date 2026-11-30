@@ -1,0 +1,47 @@
+{
+  "title": "SMB Upload",
+  "description": "Deploys files/directories via SMB (windows share)",
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Control",
+      "label": "Target URL",
+      "scope": "#/properties/target-url"
+    },
+    {
+      "type": "Control",
+      "label": "Username",
+      "scope": "#/properties/username",
+      "options": {
+        "description": "Enter username. \"domain\\username\" format is supported"
+      }
+    },
+    {
+      "type": "Control",
+      "label": "Password",
+      "scope": "#/properties/password",
+      "options": {
+        "description": "Enter password. Configuration parameters can be used"
+      }
+    },
+    {
+      "type": "Control",
+      "label": "Paths to sources",
+      "scope": "#/properties/source-path",
+      "options": {
+        "multi": true,
+        "description": "Newline- or comma-separated paths to files/directories to be deployed. Ant-style wildcards like dir/\\*\\*/\\*.zip and target directories like \\*.zip => winFiles,unix/distro.tgz => linuxFiles, where winFiles and linuxFiles are target directories, are supported. [Learn more](https://www.jetbrains.com/help/teamcity/?Configuring+General+Settings#artifactPaths)."
+      }
+    },
+    {
+      "type": "AdvancedSettingsSection",
+      "elements": [
+        {
+          "type": "Control",
+          "label": "Use DNS only name resolution",
+          "scope": "#/properties/dns-only"
+        }
+      ]
+    }
+  ]
+}
