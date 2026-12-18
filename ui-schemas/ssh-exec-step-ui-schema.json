@@ -33,7 +33,7 @@
               },
               {
                 "type": "Control",
-                "label": "Select key",
+                "label": "Enter SSH key name",
                 "scope": "#/properties/key",
                 "options": {
                   "description": "The name of the key uploaded to the project."
